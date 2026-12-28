@@ -1,11 +1,11 @@
 """Experimental crop scoring. No model or weights are downloaded at runtime."""
 from pathlib import Path
 import time
-import joblib
+from lightweight import Head
 from features import cv, np, rgb, texture
 from quality import faces
 from threading import Lock
-from scipy.special import logit
+
 from policy import (
     decide, MODEL_VERSION, CALIBRATION, LIMITATION,
     STANDARD_THRESHOLD, WEAK_LOW, WEAK_HIGH,
@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parent
 
 class Lab:
     def __init__(self):
-        # Only load the locally trained, trusted artifact shipped with this package.
-        self.clfs, self.stack, self.cal, self.lo, self.hi = joblib.load(ROOT / 'stack.joblib')
+        self.head = Head(ROOT / "head.b64")
+        self.lo, self.hi = self.head.lo, self.head.hi
         self.name = 'Texture + EfficientNetV2-B0'
         self.d = cv.FaceDetectorYN.create(str(ROOT / 'yunet.onnx'), '', (260, 260), .7)
         self.lock = Lock()
@@ -24,16 +24,7 @@ class Lab:
         self.encode = Encoder(ROOT / "eff.h5")
 
     def score_parts(self, im):
-        vectors = [texture(im)[None, :], self.encode(rgb(im, 128))]
-        probs = []
-        logits = []
-        for c, x in zip(self.clfs, vectors):
-            branch = float(c.predict_proba(x)[0, 1])
-            probs.append(branch)
-            logits.append(logit(np.clip(branch, 1e-7, 1 - 1e-7)))
-        raw = self.stack.decision_function(np.array(logits)[None, :])
-        combined = float(self.cal.predict_proba(raw[:, None])[0, 1])
-        return combined, probs
+        return self.head.predict(texture(im), self.encode(rgb(im, 128))[0])
 
     def score_crop(self, im):
         return self.score_parts(im)[0]

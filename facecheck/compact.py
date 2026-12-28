@@ -1,7 +1,7 @@
 """Single-image inference for the existing EfficientNetV2-B0 HDF5 weights."""
 import h5py
 import numpy as np
-from scipy.special import expit
+from lightweight import sigmoid as expit
 
 
 class Encoder:
