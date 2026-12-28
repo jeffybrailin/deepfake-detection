@@ -1,0 +1,7 @@
+{
+  "status": "unavailable",
+  "method": null,
+  "temperature": null,
+  "model_version": "baseline-cnn-keras3.15.1-20261206",
+  "note": "No independent calibration split was available. Model outputs must be labeled as model scores, not calibrated confidence."
+}

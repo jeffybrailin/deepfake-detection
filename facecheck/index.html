@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F9FC">
+  <script>
+    try {
+      var storedTheme = localStorage.getItem('facecheck-theme');
+      var theme = storedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme !== 'dark' && theme !== 'light') theme = 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#0B101B' : '#F7F9FC');
+    } catch (err) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  </script>
+  <title>FaceCheck</title>
+  <link rel="icon" href="/static/icons/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/styles.css?v=9">
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to analysis</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="FaceCheck home">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2.75" y="2.75" width="26.5" height="26.5" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M10 12.4V10.2h2.2M19.8 10.2H22v2.2M10 19.6v2.2h2.2M19.8 21.8H22v-2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="2.1" fill="currentColor"/>
+        </svg>
+        <span class="wordmark">FaceCheck</span>
+      </a>
+      <div class="local-flag" id="local-flag" hidden>
+        <span class="dot" aria-hidden="true"></span>
+        <span>On this computer</span>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <button type="button" class="nav-btn" data-open="how" aria-haspopup="dialog" aria-label="How it works">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8M8 12h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>How it works</span>
+        </button>
+        <button type="button" class="nav-btn" data-open="privacy" aria-haspopup="dialog" aria-label="Privacy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5.5 6.2v5.2c0 4.2 2.7 7.2 6.5 8.6 3.8-1.4 6.5-4.4 6.5-8.6V6.2L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>Privacy</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7 18 18M18 6l-1.3 1.3M7.3 16.7 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.8A8.2 8.2 0 1 0 20.2 14 6.4 6.4 0 0 1 15.5 3.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="icon-btn" data-open="help" aria-label="Help and keyboard shortcuts" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.6 9.4a2.4 2.4 0 1 1 3.3 2.2c-.7.3-1.1.8-1.1 1.5V14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="11.8" cy="16.7" r=".8" fill="currentColor"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="workspace">
+    <div class="intro">
+      <h1>Deepfake detection</h1>
+      <p>Analyze a facial image for signs of digital manipulation.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="upload-title">
+        <div class="panel-head">
+          <h2 id="upload-title">Upload image</h2>
+          <p class="meta">JPEG or PNG · 10 MB · 16 megapixels</p>
+        </div>
+        <div class="drop is-empty" id="drop">
+          <input id="file-input" class="sr-only" type="file" tabindex="-1" accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-hidden="true">
+          <div class="drop-empty" id="drop-empty">
+            <svg class="upload-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="6" y="10" width="36" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="17" cy="20" r="2.4" fill="currentColor"/>
+              <path d="M10.5 32.5 19 24l6 6 4.5-4.5L37.5 33" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <p class="drop-title">Drop an image here</p>
+            <p class="drop-copy">or paste with Ctrl+V</p>
+            <button type="button" class="button secondary" id="browse">Browse files</button>
+          </div>
+          <div class="preview" id="preview" hidden>
+            <div class="scan" aria-hidden="true"><span></span></div>
+            <img id="preview-img" alt="">
+          </div>
+        </div>
+        <p class="privacy-note">The image is sent only to the FaceCheck server on this computer.</p>
+        <div class="file-meta" id="file-meta" hidden>
+          <dl>
+            <div><dt>File</dt><dd id="meta-name" class="truncate"></dd></div>
+            <div><dt>Size</dt><dd id="meta-size" class="mono"></dd></div>
+            <div><dt>Dimensions</dt><dd id="meta-dim" class="mono"></dd></div>
+          </dl>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" class="button secondary" id="replace" disabled>Replace image</button>
+          <button type="button" class="button ghost" id="remove" disabled>Remove image</button>
+          <button type="button" class="button ghost" id="zoom" disabled>View larger</button>
+          <button type="button" class="button primary" id="analyze" disabled>Analyze image</button>
+        </div>
+      </section>
+
+      <section class="panel" id="results-panel" aria-labelledby="results-title">
+        <div class="panel-head">
+          <h2 id="results-title">Analysis results</h2>
+          <div class="panel-tools">
+            <div class="mode-switch" role="radiogroup" aria-label="Analysis mode">
+              <button type="button" id="mode-standard" role="radio" aria-checked="true" data-mode="standard" title="Binary call for one usable face. Weak evidence stays uncertain.">Standard</button>
+              <button type="button" id="mode-strict" role="radio" aria-checked="false" data-mode="strict" title="Labels only the high-precision tails. More images stay inconclusive.">Strict</button>
+            </div>
+            <p class="meta" id="result-status">Waiting for an image</p>
+          </div>
+        </div>
+        <div class="result-actions" id="result-actions" hidden>
+          <button type="button" class="button secondary" id="download-report">Download report</button>
+          <button type="button" class="button ghost" id="another">Analyze another image</button>
+        </div>
+        <div id="result-body">
+          <div class="empty" id="empty-state">
+            <svg class="frame" viewBox="0 0 88 88" aria-hidden="true">
+              <path d="M14 30V18h12M62 18h12v12M74 58v12H62M26 70H14V58" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="30" y="30" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <p class="empty-title">No analysis yet</p>
+            <p class="empty-copy">Results appear here after you analyze an image.</p>
+          </div>
+        </div>
+        <div class="history" id="history" hidden>
+          <div class="history-head">
+            <h3>This session</h3>
+            <button type="button" class="text-btn" id="clear-history">Clear</button>
+          </div>
+          <p class="meta">Kept in this tab only. Nothing is written to disk.</p>
+          <ul id="history-list"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <dialog id="how" aria-labelledby="how-title">
+    <div class="dialog-card">
+      <header class="dialog-head">
+        <h2 id="how-title">How it works</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </header>
+      <div class="dialog-body">
+        <p>FaceCheck looks for one face, then scores that crop with a local research model. The model combines texture features with a frozen EfficientNetV2-B0 embedding. Standard analysis shows that model's binary call and an evidence strength. Strict analysis keeps the high-precision tails and leaves the middle inconclusive.</p>
+        <ol>
+          <li>YuNet checks that the image contains one usable face.</li>
+          <li>The crop is scored by the texture classifier and EfficientNetV2-B0.</li>
+          <li>The same score is shown under Standard or Strict. Switching mode does not rescore the image.</li>
+        </ol>
+        <p>A weak call is uncertain. The score does not prove that a photograph is real or fake. Video is not supported.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <div class="dialog-card">
+      <header class="dialog-head">
+        <h2 id="privacy-title">Privacy</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </header>
+      <div class="dialog-body">
+        <p>This page talks only to the FaceCheck server running on this computer. Images are not sent to a cloud API, and this interface does not include analytics.</p>
+        <p>The server reads the upload in memory for the request. This page does not save the file to a gallery. The session list holds filenames and scores in memory until you clear it, refresh, or close the tab.</p>
+        <p>A downloaded report contains the text result you choose to print. It does not embed the photograph. Do not use a result to accuse someone or to authorize a decision.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="help" aria-labelledby="help-title">
+    <div class="dialog-card">
+      <header class="dialog-head">
+        <h2 id="help-title">Keyboard</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </header>
+      <div class="dialog-body">
+        <ul class="keys">
+          <li><kbd>Ctrl</kbd> <kbd>V</kbd> <span>Paste an image</span></li>
+          <li><kbd>Enter</kbd> <span>Analyze the selected image</span></li>
+          <li><kbd>?</kbd> <span>Open this help</span></li>
+          <li><kbd>Shift</kbd> <kbd>D</kbd> <span>Switch theme</span></li>
+          <li><kbd>Esc</kbd> <span>Close a dialog</span></li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="dialog-card viewer-card">
+      <header class="dialog-head">
+        <h2 id="viewer-title">Image preview</h2>
+        <div class="viewer-tools">
+          <button type="button" class="icon-btn" id="zoom-out" aria-label="Zoom out">−</button>
+          <span class="mono" id="zoom-level">100%</span>
+          <button type="button" class="icon-btn" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" class="button secondary" id="fullscreen">Full screen</button>
+          <button type="button" class="icon-btn" data-close aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </header>
+      <div class="viewer-stage" id="viewer-stage">
+        <img id="viewer-img" alt="">
+      </div>
+    </div>
+  </dialog>
+
+  <article class="report-sheet" id="report-sheet" hidden></article>
+  <script src="/static/js/app.js?v=8"></script>
+</body>
+</html>

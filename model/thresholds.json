@@ -1,0 +1,19 @@
+{
+  "status": "uncalibrated",
+  "policy_validated": false,
+  "model_version": "baseline-cnn-keras3.15.1-20261206",
+  "source": "training_decision_rule",
+  "warning": "These thresholds are the 0.5 operating point implied by balanced binary cross-entropy. They were not tuned on a labeled validation set in this workspace.",
+  "image": {
+    "real_threshold": 0.5,
+    "fake_threshold": 0.5
+  },
+  "video": {
+    "real_threshold": 0.5,
+    "fake_threshold": 0.5,
+    "segment_fake_threshold": 0.65,
+    "min_segment_frames": 3,
+    "policy_validated": false,
+    "note": "The segment threshold is an engineering default so one noisy frame cannot decide a video and a short run of high scores is not averaged away. It is not a measured video operating point."
+  }
+}

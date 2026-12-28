@@ -1,0 +1,32 @@
+{
+  "model_version": "baseline-cnn-keras3.15.1-20261206",
+  "file": "deepfake_model.keras",
+  "keras_version_saved": "3.15.1",
+  "date_saved": "2026-12-06T19:35:35",
+  "architecture": "baseline",
+  "trained": true,
+  "training_samples": null,
+  "epochs_completed": null,
+  "input_mode": "full_image",
+  "input_shape": [224, 224, 3],
+  "output_activation": "sigmoid",
+  "class_mapping": {
+    "REAL": 0,
+    "FAKE": 1
+  },
+  "class_mapping_source": "Inferred from train_model.py class_names=['REAL', 'FAKE'] with label_mode=binary. The weights file does not store class names. The mapping was not re-checked against the original training labels because that dataset is not in the repository.",
+  "preprocessing": {
+    "image_size": [224, 224],
+    "color": "RGB",
+    "dtype": "float32",
+    "pixel_min": 0.0,
+    "pixel_max": 255.0,
+    "scale_mode": "model_internal",
+    "keras_preprocess": null,
+    "internal_rescaling": true,
+    "applied_external_normalization": false,
+    "rescaling_scale": 0.00392156862745098
+  },
+  "parameter_count": 11169089,
+  "notes": "Original repository model, preserved as the active detector. The .keras archive contains the network and Adam optimizer state. Sample count and epoch metrics were not saved with the weights."
+}

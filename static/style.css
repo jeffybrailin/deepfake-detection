@@ -1,0 +1,249 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f7fc;
+    color: #172033;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #101b31;
+    color: white;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #4da3ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+.hero {
+    min-height: 480px;
+    background: linear-gradient(120deg, #101b31, #164e83);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.tag {
+    color: #6bb5ff;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #62b2ff;
+}
+
+.hero-content p {
+    line-height: 1.8;
+    color: #d6e4f5;
+}
+
+.main-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 25px;
+    background: #2585ed;
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.detector {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.detector h2, .about h2 {
+    font-size: 30px;
+}
+
+.subtitle {
+    margin: 12px 0 30px;
+    color: #64748b;
+}
+
+.upload-box {
+    background: white;
+    border: 2px dashed #82a9d4;
+    border-radius: 14px;
+    max-width: 650px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.upload-icon {
+    font-size: 55px;
+    color: #2585ed;
+}
+
+.upload-box h3 {
+    margin: 15px 0;
+}
+
+.upload-box p {
+    margin: 8px 0;
+}
+
+.small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+#fileInput {
+    display: none;
+}
+
+.upload-btn, .detect-btn {
+    display: inline-block;
+    background: #2585ed;
+    color: white;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+.detect-btn {
+    font-size: 16px;
+    margin-top: 25px;
+}
+
+.detect-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.result-box {
+    max-width: 500px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin: 35px auto;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+.result-box h2 {
+    margin-bottom: 20px;
+}
+
+.result-box h1 {
+    margin: 15px 0;
+    font-size: 36px;
+}
+
+.progress {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0;
+    background: #16a34a;
+    transition: width 0.4s;
+}
+
+.explain-option {
+    display: block;
+    margin-top: 18px;
+    color: #475569;
+    font-size: 14px;
+}
+
+.result-box ul {
+    margin: 12px 0 0;
+    padding-left: 18px;
+    text-align: left;
+    color: #92400e;
+}
+
+#heatmap {
+    width: 100%;
+    margin-top: 16px;
+    border-radius: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+#status {
+    margin-top: 18px;
+    color: #475569;
+}
+
+.about {
+    text-align: center;
+    background: white;
+    padding: 60px 12%;
+}
+
+.about p {
+    margin-top: 20px;
+    line-height: 1.9;
+    color: #64748b;
+}
+
+footer {
+    background: #101b31;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
