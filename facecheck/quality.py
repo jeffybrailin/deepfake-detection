@@ -1,5 +1,4 @@
 from features import cv,np
-import pandas as pd,json
 def detector():
     return cv.FaceDetectorYN.create('yunet.onnx','',(260,260),.7)
 def faces(d,im):
@@ -9,6 +8,7 @@ def faces(d,im):
 def sharp(im):
     return float(cv.Laplacian(cv.cvtColor(im,cv.COLOR_BGR2GRAY),cv.CV_32F).var())
 if __name__=='__main__':
+    import pandas as pd
     df=pd.read_csv('manifest.csv')
     d=detector()
     q=[]

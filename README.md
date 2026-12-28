@@ -1,3 +1,5 @@
+Hosted FaceCheck uses the compact inference runtime with requirements.txt. For local image and video support install requirements-local.txt. For FaceCheck training use facecheck/requirements-training.txt.
+
 # Deepfake detection
 
 Facial deepfake screening for images and videos. The active detector is the original baseline CNN in `model/deepfake_model.keras`. Newer architectures can be trained later. They are not the deployed model.
@@ -63,7 +65,7 @@ Ordinary edits and beauty filters are not treated as deepfakes. Full-image synth
 
 ```powershell
 cd C:\Users\Jeffy\Projects\DeepFake-Detection-Using-Vision-AI
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-local.txt
 $env:FLASK_DEBUG = "0"
 .\.venv\Scripts\python.exe app.py
 ```

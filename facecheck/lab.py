@@ -1,4 +1,5 @@
 import os
+os.environ["OPENBLAS_NUM_THREADS"]="1"
 os.environ.setdefault("OMP_NUM_THREADS","2")
 os.environ.setdefault("TF_NUM_INTRAOP_THREADS","4")
 os.environ.setdefault("TF_NUM_INTEROP_THREADS","1")
@@ -9,18 +10,19 @@ from detector import Lab,ROOT,cv,np
 from PIL import Image
 from io import BytesIO
 app=Flask(__name__, static_folder='static', static_url_path='/static')
-app.config['MAX_CONTENT_LENGTH']=10*1024*1024
+app.config['MAX_CONTENT_LENGTH']=4*1024*1024+65536
 service=Lab()
 @app.get('/')
 def home():
     return (ROOT/'index.html').read_text(encoding='utf8')
 @app.errorhandler(413)
 def too_big(e):
-    return jsonify(error='Maximum upload size is 10 MB.'),413
+    return jsonify(error='Maximum upload size is 4 MB.'),413
 @app.post('/detect')
 def detect():
     if 'file' not in request.files:return jsonify(error='Choose a photo.'),400
     data=request.files['file'].read()
+    if len(data)>4*1024*1024:return too_big(None)
     try:
         with Image.open(BytesIO(data)) as f:
             if f.format not in ('JPEG','PNG') or f.width*f.height>16000000:raise ValueError

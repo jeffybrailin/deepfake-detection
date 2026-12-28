@@ -20,14 +20,11 @@ class Lab:
         self.name = 'Texture + EfficientNetV2-B0'
         self.d = cv.FaceDetectorYN.create(str(ROOT / 'yunet.onnx'), '', (260, 260), .7)
         self.lock = Lock()
-        import tensorflow as tf
-        self.net = tf.keras.applications.EfficientNetV2B0(
-            include_top=False, pooling='avg', input_shape=(128, 128, 3),
-            weights=str(ROOT / 'eff.h5'))
-        self.encode = tf.function(lambda x: self.net(x, training=False))
+        from compact import Encoder
+        self.encode = Encoder(ROOT / "eff.h5")
 
     def score_parts(self, im):
-        vectors = [texture(im)[None, :], self.encode(rgb(im, 128)[None, ...]).numpy()]
+        vectors = [texture(im)[None, :], self.encode(rgb(im, 128))]
         probs = []
         logits = []
         for c, x in zip(self.clfs, vectors):

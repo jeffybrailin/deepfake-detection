@@ -68,7 +68,7 @@
       <section class="panel" aria-labelledby="upload-title">
         <div class="panel-head">
           <h2 id="upload-title">Upload image</h2>
-          <p class="meta">JPEG or PNG · 10 MB · 16 megapixels</p>
+          <p class="meta">JPEG or PNG · 4 MB · 16 megapixels</p>
         </div>
         <div class="drop is-empty" id="drop">
           <input id="file-input" class="sr-only" type="file" tabindex="-1" accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-hidden="true">
@@ -87,7 +87,7 @@
             <img id="preview-img" alt="">
           </div>
         </div>
-        <p class="privacy-note">The image is sent only to the FaceCheck server on this computer.</p>
+        <p class="privacy-note">Your photo is sent to the FaceCheck server for analysis.</p>
         <div class="file-meta" id="file-meta" hidden>
           <dl>
             <div><dt>File</dt><dd id="meta-name" class="truncate"></dd></div>
@@ -150,7 +150,7 @@
         <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       </header>
       <div class="dialog-body">
-        <p>FaceCheck looks for one face, then scores that crop with a local research model. The model combines texture features with a frozen EfficientNetV2-B0 embedding. Standard analysis shows that model's binary call and an evidence strength. Strict analysis keeps the high-precision tails and leaves the middle inconclusive.</p>
+        <p>FaceCheck looks for one face, then scores that crop with a research model. The model combines texture features with a frozen EfficientNetV2-B0 embedding. Standard analysis shows that model's binary call and an evidence strength. Strict analysis keeps the high-precision tails and leaves the middle inconclusive.</p>
         <ol>
           <li>YuNet checks that the image contains one usable face.</li>
           <li>The crop is scored by the texture classifier and EfficientNetV2-B0.</li>
@@ -168,7 +168,7 @@
         <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       </header>
       <div class="dialog-body">
-        <p>This page talks only to the FaceCheck server running on this computer. Images are not sent to a cloud API, and this interface does not include analytics.</p>
+        <p>On the hosted site, images are uploaded to Vercel for processing. Only upload images you have permission to share.</p>
         <p>The server reads the upload in memory for the request. This page does not save the file to a gallery. The session list holds filenames and scores in memory until you clear it, refresh, or close the tab.</p>
         <p>A downloaded report contains the text result you choose to print. It does not embed the photograph. Do not use a result to accuse someone or to authorize a decision.</p>
       </div>

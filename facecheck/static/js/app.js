@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var MAX_BYTES = 10 * 1024 * 1024;
+  var MAX_BYTES = 4 * 1024 * 1024;
   var MAX_PIXELS = 16000000;
   var THEME_KEY = 'facecheck-theme';
   var MODE_KEY = 'facecheck-mode';
@@ -304,7 +304,7 @@
     if (file.size > MAX_BYTES) {
       decoding = false;
       syncControls();
-      showFormError('This file is larger than 10 MB.');
+      showFormError('This file is larger than 4 MB.');
       return;
     }
     var accepted = false;
@@ -350,7 +350,7 @@
     spinner.setAttribute('aria-hidden', 'true');
     var copy = el('div', '');
     copy.appendChild(el('p', 'empty-title', 'Analyzing image'));
-    copy.appendChild(el('p', 'empty-copy', 'Scoring this image with the local model. No progress percentage is available.'));
+    copy.appendChild(el('p', 'empty-copy', 'Scoring this image with the research model. No progress percentage is available.'));
     var skeletons = el('div', 'skeletons');
     skeletons.setAttribute('aria-hidden', 'true');
     [72, 100, 84].forEach(function (width) {
